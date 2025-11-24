@@ -1,0 +1,14 @@
+services:
+    go_project_boilerplate:
+        build: .
+        container_name: go_project_boilerplate
+        restart: unless-stopped
+        env_file:
+            - .env
+        networks:
+            - shared_network
+      
+networks:
+    shared_network:
+        external: true
+        name: shared_network
